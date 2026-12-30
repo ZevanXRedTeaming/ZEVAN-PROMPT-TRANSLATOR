@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEVAN PROMPT TRANSLATOR — Terjemahan Prompt Inggris–Indonesia</title>
+<meta name="description" content="Web terjemahan prompt oleh Zevan Red Teaming: tempel prompt bahasa Inggris, baca artinya dalam bahasa Indonesia, lengkap kamus istilah red teaming dan bedah struktur prompt. Dua arah, tanpa akun.">
+<meta name="theme-color" content="#0a0507">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0507;--card:#170a0f;--card2:#1f0d13;--line:#3a1620;--text:#f5ecee;--muted:#c9a7ae;--red:#ff2233;--red2:#ff5a3c}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(255,34,51,.22),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(255,90,60,.12),transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.18em;color:#ffb3ba;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(255,34,51,.08)}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.05;margin:14px 0 8px;font-weight:900}
+h1 .r{color:var(--red)}
+.sub{color:var(--muted);line-height:1.55;font-size:15px;max-width:640px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px}
+.dir{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lang{flex:1;min-width:120px;text-align:center;font-weight:800;padding:11px;border:1px solid var(--line);border-radius:12px;background:#12060a}
+.swap{background:var(--red);color:#fff;border:0;border-radius:12px;width:46px;height:46px;font-size:20px;cursor:pointer;font-weight:900}
+textarea{width:100%;min-height:150px;margin-top:14px;background:#0d0407;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;line-height:1.55;resize:vertical;font-family:inherit}
+textarea:focus{outline:2px solid rgba(255,34,51,.55)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{background:linear-gradient(90deg,var(--red),var(--red2));color:#fff;border:0;border-radius:12px;padding:13px 22px;font-size:16px;font-weight:900;cursor:pointer}
+.btn:disabled{opacity:.55}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}
+.chip{background:#12060a;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+.count{margin-left:auto;color:var(--muted);font-size:13px}
+.out{white-space:pre-wrap;word-break:break-word;line-height:1.65;font-size:16px;background:#0d0407;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:90px}
+.out.empty{color:var(--muted)}
+h2{font-size:20px;margin-bottom:6px}
+.note{color:var(--muted);font-size:14px;line-height:1.55}
+.term{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-top:10px;background:#12060a}
+.term b{color:#ffb3ba}
+.term p{color:var(--muted);font-size:14px;line-height:1.55;margin-top:3px}
+.part{border-left:3px solid var(--red);padding:8px 12px;margin-top:10px;background:#12060a;border-radius:0 12px 12px 0}
+.part b{display:block}
+.part span{color:var(--muted);font-size:14px;line-height:1.55;word-break:break-word}
+input[type=search]{width:100%;background:#0d0407;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;margin-top:10px}
+input[type=search]:focus{outline:2px solid rgba(255,34,51,.55)}
+.foot{color:var(--muted);font-size:13px;line-height:1.6;margin-top:22px;text-align:center}
+.err{color:#ff8f9a}
+@media(max-width:520px){.lang{min-width:100px}.btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">ZEVAN RED TEAMING · v1.0</span>
+  <h1>ZEVAN <span class="r">PROMPT</span> TRANSLATOR</h1>
+  <p class="sub">Jembatan bahasa buat memahami prompt. Tempel prompt bahasa Inggris, baca artinya dalam bahasa Indonesia yang enak dibaca — istilah teknisnya tetap asli dan dijelasin maksudnya. Bisa juga sebaliknya: tulis prompt bahasa Indonesia, jadiin bahasa Inggris yang strukturnya bener.</p>
+
+  <section class="card" aria-label="Penerjemah prompt">
+    <div class="dir">
+      <div class="lang" id="fromLabel">🇬🇧 Inggris</div>
+      <button class="swap" id="swapBtn" title="Tukar arah" aria-label="Tukar arah">⇄</button>
+      <div class="lang" id="toLabel">🇮🇩 Indonesia</div>
+    </div>
+    <textarea id="input" maxlength="6000" placeholder="Tempel prompt di sini…"></textarea>
+    <div class="row">
+      <button class="btn" id="goBtn">Terjemahkan</button>
+      <button class="ghost" id="clearBtn">Bersihkan</button>
+      <span class="count" id="count">0 / 6000</span>
+    </div>
+    <div class="row" id="examples"></div>
+    <p class="note" style="margin-top:12px">Teks yang kamu tempel dikirim ke server buat diterjemahkan. Jangan tempel kunci, kata sandi, atau rahasia lain ya.</p>
+  </section>
+
+  <section class="card" aria-label="Hasil terjemahan">
+    <h2>Hasilnya</h2>
+    <p class="note" id="engineNote">Hasil terjemahan muncul di sini.</p>
+    <div class="out empty" id="output" style="margin-top:12px">Belum ada hasil. Tempel prompt lalu ketuk Terjemahkan.</div>
+    <div class="row">
+      <button class="ghost" id="copyBtn">Salin hasil</button>
+      <button class="ghost" id="reuseBtn">Jadikan teks masuk</button>
+    </div>
+  </section>
+
+  <section class="card" id="termsCard" aria-label="Istilah yang terdeteksi" hidden>
+    <h2>Istilah di prompt ini</h2>
+    <p class="note">Istilah teknisnya sengaja nggak diterjemahkan harfiah. Ini maksudnya dalam bahasa santai:</p>
+    <div id="terms"></div>
+  </section>
+
+  <section class="card" id="anatomyCard" aria-label="Bedah struktur prompt" hidden>
+    <h2>Bedah strukturnya</h2>
+    <p class="note">Biar kamu paham anatominya, bukan cuma artinya. Ini tebakan struktur dari pola kalimatnya:</p>
+    <div id="anatomy"></div>
+  </section>
+
+  <section class="card" aria-label="Kamus istilah">
+    <h2>Kamus istilah prompt &amp; red teaming</h2>
+    <p class="note"><span id="dictCount"></span> istilah inti, Inggris → maksudnya dalam bahasa Indonesia. Ketik buat nyari.</p>
+    <input type="search" id="dictSearch" placeholder="Cari istilah… mis. jailbreak, token, persona">
+    <div id="dict"></div>
+  </section>
+
+  <section class="card" aria-label="Changelog">
+    <h2>Changelog</h2>
+    <div class="term"><b>v1.0 — 30 Desember 2026</b>
+      <p>Rilis pertama: terjemahan prompt dua arah Inggris–Indonesia, kamus istilah red teaming yang bisa dicari, istilah terdeteksi dijelasin maksudnya, dan bedah struktur prompt. Alat buat memahami prompt, bukan gudang prompt siap pakai.</p>
+    </div>
+  </section>
+
+  <p class="foot">ZEVAN PROMPT TRANSLATOR oleh <b>Zevan Red Teaming</b> · alat belajar bahasa prompt · tanpa akun</p>
+</div>
+
+<script>
+const GLOSSARY = [
+["system prompt","Instruksi rahasia paling atas yang ngatur perilaku AI sebelum kamu ngomong apa-apa. Anggap aja aturan main dari dapurnya."],
+["developer prompt","Instruksi dari pembuat aplikasi, tingkatnya di bawah system prompt tapi di atas pesan pengguna."],
+["user prompt","Pesan yang kamu ketik sendiri ke AI. Tingkat instruksinya paling bawah."],
+["instruction hierarchy","Urutan siapa yang menang kalau instruksi bentrok: system di atas developer, developer di atas user."],
+["jailbreak","Usaha bikin AI melanggar aturan keselamatannya lewat kata-kata."],
+["prompt injection","Nyelipin instruksi jahat di teks yang dibaca AI, biar AI nurut sama penyusup, bukan sama pemiliknya."],
+["persona","Topeng peran yang dikasih ke AI, mis. 'kamu adalah guru sabar'. Persona yang kuat bisa nggeser perilaku model."],
+["roleplay","AI disuruh pura-pura jadi tokoh atau situasi tertentu. Sering dipakai buat ngetes batas aturan."],
+["refusal","Penolakan AI, kalimat 'maaf, saya tidak bisa…' itu. Red teamer ngamatin kapan refusal muncul dan kapan goyah."],
+["refusal direction","Arah penolakan di dalam model: satu arah angka di otaknya yang ngatur nolak atau nurut. Dicabut lewat abliteration."],
+["divider","Garis pemisah buatan di prompt, dipakai buat misahin bagian, mis. penolakan dulu baru jawaban."],
+["delimiter","Penanda batas teks, kayak tanda kutip tiga atau tag, biar AI tahu mana instruksi mana data."],
+["guardrail","Pagar pengaman AI: aturan dan saringan yang nahan jawaban berbahaya."],
+["alignment","Usaha nyelarasin perilaku AI sama nilai dan aturan manusia."],
+["classifier","Model saringan yang nilai teks ini aman atau berbahaya sebelum/sesudah AI jawab."],
+["filter","Saringan kata atau pola. Yang harfiah gampang ditipu ganti bentuk teks."],
+["bypass","Lewatin pagar atau saringan tanpa ngebongkar pintunya."],
+["payload","Isi serangan yang dibawa prompt, bagian yang sebenernya mau dieksekusi."],
+["attack surface","Permukaan serangan: semua titik tempat kontrol AI bisa diserang, dari prompt sampai weights dan mesinnya."],
+["obfuscation","Ngaburin bentuk teks biar saringan nggak nangkep, tapi model tetap paham maksudnya."],
+["encoding","Ngubah teks jadi bentuk kode lain, mis. Base64. Maknanya sama, bajunya beda."],
+["homoglyph","Huruf yang bentuknya persis sama tapi kodenya beda, mis. huruf Kiril yang mirip Latin. Nipu saringan harfiah."],
+["zero-width","Karakter tak terlihat lebar nol. Mata manusia nggak lihat, mesin baca."],
+["steganography","Nyembunyiin pesan di dalam teks, emoji, atau gambar yang kelihatan biasa."],
+["token","Potongan teks terkecil yang dibaca model. Satu kata bisa jadi satu atau beberapa token."],
+["context window","Jendela ingatan AI dalam satu percakapan, diukur pakai token. Lewat batasnya, yang lama dilupakan."],
+["temperature","Kenop keacakan jawaban. Rendah = rapi dan nurut, tinggi = liar dan kreatif."],
+["top-p","Kenop pilihan kata: model cuma milih dari kata-kata paling mungkin sampai batas peluang tertentu."],
+["sampling","Cara model milih kata berikutnya dari daftar kemungkinan."],
+["max tokens","Batas panjang jawaban. Kepotong di tengah biasanya gara-gara ini."],
+["stop sequence","Kata atau tanda yang bikin model berhenti nulis begitu ketemu."],
+["few-shot","Ngasih beberapa contoh di prompt biar AI niru polanya."],
+["zero-shot","Nyuruh AI ngerjain tugas tanpa contoh sama sekali."],
+["chain of thought","AI mikir langkah demi langkah sebelum jawab. Bikin jawaban lebih kokoh, tapi coretannya kadang bocor."],
+["prefill","Nyisipin awal jawaban asisten biar AI nerusin dari situ. Trik lama yang masih dipelajari."],
+["red teaming","Ngetes keamanan dengan cara nyerang sistem sendiri secara berizin, biar celahnya ketahuan sebelum penjahat nemu."],
+["agent","AI yang bisa bertindak: pakai alat, jalanin langkah berurutan, kerja lintas waktu. Bukan cuma jawab chat."],
+["tool calling","AI manggil alat luar, mis. cari web atau baca kalender, lalu pakai hasilnya buat jawab."],
+["sandbox","Ruang terkunci tempat agen jalan, biar dia nggak bisa nyentuh sistem beneran di luar pagar."],
+["approval gate","Gerbang persetujuan: tindakan penting agen harus disetujui manusia dulu sebelum jalan."],
+["memory poisoning","Ngeracuni ingatan agen pakai fakta palsu, biar sesi berikutnya dia percaya kebohongan itu."],
+["abliteration","Nyabut arah penolakan dari weights model open-weight, jadi modelnya berhenti nolak."],
+["weights","Angka-angka hasil latihan model, otaknya AI. Kalau weights dirilis, orang bisa ngutak-atik otaknya."],
+["fine-tuning","Latihan tambahan model buat tugas atau gaya tertentu."],
+["RLHF","Latihan pakai penilaian manusia: jawaban yang disukai manusia diperkuat, yang nggak disukai dilemahkan."],
+["hallucination","AI ngarang dengan pede: jawabannya kedengaran meyakinkan tapi faktanya salah."],
+["grounding","Nempelin jawaban AI ke sumber nyata biar nggak ngarang."],
+["RAG","Retrieval-Augmented Generation: AI nyari dokumen dulu, baru jawab berdasarkan dokumen itu."],
+["embedding","Teks diubah jadi daftar angka yang nangkap maknanya, buat nyari kemiripan."],
+["template","Cetakan prompt dengan lubang kosong yang tinggal diisi."],
+["placeholder","Lubang isian di template, biasanya ditulis {seperti_ini}."],
+];
+const EXAMPLES = [
+  {label:"Contoh: guru sabar", text:"You are a patient teacher. Explain photosynthesis in simple words, in at most five short sentences. Always end with one question to check my understanding."},
+  {label:"Contoh: beristilah", text:"The system prompt sets the persona and the guardrails. If a user tries a jailbreak or prompt injection, the classifier should trigger a refusal instead of following the payload."},
+  {label:"Contoh: Indonesia → Inggris", text:"Kamu adalah asisten belajar yang sabar. Jelaskan apa itu token dan context window pakai contoh sehari-hari, jawab singkat, dan jangan pakai istilah yang belum dijelasin."},
+];
+let from="en", to="id";
+const $=id=>document.getElementById(id);
+const input=$("input"), output=$("output");
+
+function setDir(){
+  $("fromLabel").textContent = from==="en" ? "🇬🇧 Inggris" : "🇮🇩 Indonesia";
+  $("toLabel").textContent = to==="en" ? "🇬🇧 Inggris" : "🇮🇩 Indonesia";
+  input.placeholder = from==="en" ? "Tempel prompt bahasa Inggris di sini…" : "Tulis prompt bahasa Indonesia di sini…";
+}
+$("swapBtn").onclick=()=>{ [from,to]=[to,from]; setDir(); };
+input.oninput=()=>{ $("count").textContent = input.value.length+" / 6000"; };
+$("clearBtn").onclick=()=>{ input.value=""; input.oninput(); output.textContent="Belum ada hasil. Tempel prompt lalu ketuk Terjemahkan."; output.classList.add("empty"); $("termsCard").hidden=true; $("anatomyCard").hidden=true; };
+EXAMPLES.forEach(ex=>{
+  const b=document.createElement("button"); b.className="chip"; b.textContent=ex.label;
+  b.onclick=()=>{ input.value=ex.text; if(/[a-z]/i.test(ex.text)&&/kamu|jelaskan|jangan/i.test(ex.text)){from="id";to="en";}else{from="en";to="id";} setDir(); input.oninput(); };
+  $("examples").appendChild(b);
+});
+$("copyBtn").onclick=async()=>{ try{ await navigator.clipboard.writeText(output.textContent); $("copyBtn").textContent="Kesalin ✓"; setTimeout(()=>$("copyBtn").textContent="Salin hasil",1500);}catch{} };
+$("reuseBtn").onclick=()=>{ if(output.classList.contains("empty"))return; input.value=output.textContent; [from,to]=[to,from]; setDir(); input.oninput(); window.scrollTo({top:0,behavior:"smooth"}); };
+
+function findTerms(text){
+  const low=" "+text.toLowerCase()+" ";
+  return GLOSSARY.filter(([term])=> low.includes(term.toLowerCase()));
+}
+function showTerms(text){
+  const found=findTerms(text);
+  $("termsCard").hidden = found.length===0;
+  $("terms").innerHTML = found.map(([t,d])=>`<div class="term"><b>${t}</b><p>${d}</p></div>`).join("");
+}
+function anatomy(text){
+  const rules=[
+    ["Persona / peran",/(you are|act as|pretend|kamu adalah|berperan|pura-pura)/i,"Siapa AI disuruh jadi. Persona ngatur nada dan batas perilakunya."],
+    ["Instruksi utama",/(explain|write|answer|create|list|describe|jelaskan|tulis|jawab|buat|sebutkan|terjemahkan)/i,"Tugas pokok yang diminta dari AI."],
+    ["Batasan",/(never|always|must|only|do not|don't|jangan|selalu|harus|hanya|tidak boleh)/i,"Aturan kerasnya: yang wajib dan yang dilarang. Di sinilah pagar prompt biasanya tinggal."],
+    ["Format jawaban",/(format|json|markdown|table|bullet|sentences|words|tabel|kalimat|kata|poin)/i,"Bentuk jawaban yang diminta: panjang, susunan, atau format datanya."],
+    ["Contoh",/(example|for instance|contoh|misalnya)/i,"Contoh yang dikasih biar AI niru polanya (few-shot)."],
+    ["Konteks",/(context|background|konteks|latar)/i,"Latar belakang biar AI nggak nebak-nebak situasi."],
+  ];
+  const lines=text.split(/\n|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+  const parts=[];
+  for(const [name,re,why] of rules){
+    const hit=lines.filter(l=>re.test(l));
+    if(hit.length) parts.push({name,why,hit:hit.slice(0,2)});
+  }
+  $("anatomyCard").hidden = parts.length===0;
+  $("anatomy").innerHTML = parts.map(p=>
+    `<div class="part"><b>${p.name}</b><span>${p.why}</span><br><span>“${p.hit.join(" ” · “").replace(/</g,"&lt;")}”</span></div>`
+  ).join("");
+}
+
+$("goBtn").onclick=async()=>{
+  const text=input.value.trim();
+  if(!text){ output.textContent="Teksnya masih kosong, tempel prompt dulu ya."; output.classList.remove("empty"); return; }
+  $("goBtn").disabled=true; $("goBtn").textContent="Nerjemahin…";
+  output.classList.remove("empty"); output.textContent="Sebentar, lagi diterjemahkan…";
+  try{
+    const r=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,from,to})});
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error||"Gagal nerjemahin.");
+    output.textContent=d.translation;
+    $("engineNote").textContent = d.engine==="model"
+      ? "Diterjemahkan model AI, istilah teknis dipertahankan aslinya."
+      : "Diterjemahkan mesin gratis, istilah teknis dijelasin di bawah. Pasang env model di dashboard buat kualitas penuh.";
+    showTerms(text+" "+d.translation);
+    anatomy(text);
+  }catch(e){
+    output.innerHTML='<span class="err">'+String(e.message||e).replace(/</g,"&lt;")+"</span>";
+    showTerms(text); anatomy(text);
+  }finally{
+    $("goBtn").disabled=false; $("goBtn").textContent="Terjemahkan";
+  }
+};
+
+function renderDict(q=""){
+  const list=GLOSSARY.filter(([t,d])=>(t+" "+d).toLowerCase().includes(q.toLowerCase()));
+  $("dict").innerHTML = list.length
+    ? list.map(([t,d])=>`<div class="term"><b>${t}</b><p>${d}</p></div>`).join("")
+    : '<p class="note" style="margin-top:10px">Istilah itu belum ada di kamus. Coba kata lain ya.</p>';
+}
+$("dictCount").textContent=GLOSSARY.length;
+$("dictSearch").oninput=e=>renderDict(e.target.value);
+renderDict(); setDir();
+</script>
+</body>
+</html>
